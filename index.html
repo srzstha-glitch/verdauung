@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LF 3.2 – Anatomie/Physiologie der Verdauung – Klausurvorbereitung</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh}
+header{background:#7a6a5a;color:#fff;padding:1.5rem 2rem;text-align:center}
+header h1{font-size:1.5rem;font-weight:600;margin-bottom:4px}
+header p{font-size:0.85rem;opacity:0.85}
+.exam-banner{background:#b05070;color:#fff;text-align:center;padding:0.6rem;font-size:0.9rem;font-weight:500}
+.tabs{display:flex;gap:0;background:#fff;border-bottom:2px solid #e0ddd6;flex-wrap:wrap;padding:0 1rem}
+.tab{padding:12px 18px;border:none;background:none;cursor:pointer;font-size:0.9rem;color:#666;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;transition:all 0.15s}
+.tab:hover{color:#7a6a5a;background:#faf9f6}
+.tab.active{color:#7a6a5a;border-bottom-color:#7a6a5a;font-weight:600}
+.section{display:none;padding:1.5rem;max-width:1000px;margin:0 auto}
+.section.active{display:block}
+.organ-card{background:#fff;border:1px solid #e0ddd6;border-radius:10px;margin-bottom:12px;overflow:hidden}
+.organ-header{display:flex;align-items:center;gap:12px;padding:1rem 1.25rem;cursor:pointer;user-select:none}
+.organ-header:hover{background:#faf9f6}
+.organ-icon{font-size:1.4rem;min-width:32px;text-align:center}
+.organ-name{font-size:1rem;font-weight:600;color:#2a2a2a}
+.organ-lat{font-size:0.78rem;color:#888;font-style:italic}
+.toggle-icon{margin-left:auto;color:#aaa;font-size:0.85rem;transition:transform 0.2s}
+.organ-body{padding:0 1.25rem 1.25rem;display:none;font-size:0.88rem;line-height:1.7;color:#444;border-top:1px solid #f0ede8}
+.organ-body.open{display:block}
+.organ-body p{margin-top:6px}
+.organ-body b{color:#2a2a2a}
+.badge{display:inline-block;font-size:0.75rem;padding:2px 9px;border-radius:20px;margin:6px 4px 0 0;font-weight:500}
+.badge-green{background:#e4f4e8;color:#2a6b3a}
+.badge-blue{background:#e3eef8;color:#1a5080}
+.badge-red{background:#fde8e8;color:#8a2020}
+.badge-amber{background:#fef3da;color:#7a4a00}
+.info-box{background:#e8f4fd;border-left:4px solid #4a90c0;border-radius:6px;padding:0.75rem 1rem;margin-top:10px;font-size:0.85rem;color:#1a4060}
+.warn-box{background:#fff4e0;border-left:4px solid #d4820a;border-radius:6px;padding:0.75rem 1rem;margin-top:10px;font-size:0.85rem;color:#5a3a00}
+.danger-box{background:#fde8e8;border-left:4px solid #c03030;border-radius:6px;padding:0.75rem 1rem;margin-top:10px;font-size:0.85rem;color:#6a1a1a}
+.fc-area{max-width:680px;margin:0 auto}
+.fc-card{background:#fff;border:1px solid #e0ddd6;border-radius:12px;min-height:200px;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:box-shadow 0.15s;margin-bottom:1rem}
+.fc-card:hover{box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.fc-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:#aaa;margin-bottom:10px}
+.fc-question{font-size:1.1rem;font-weight:600;color:#2a2a2a;line-height:1.5}
+.fc-answer{font-size:0.9rem;color:#444;margin-top:14px;padding-top:14px;border-top:1px solid #ede9e3;white-space:pre-line;text-align:left;line-height:1.6;width:100%;display:none}
+.fc-answer.show{display:block}
+.fc-hint{font-size:0.75rem;color:#bbb;margin-top:12px}
+.fc-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btn{padding:8px 20px;border:1px solid #ccc;border-radius:8px;background:#fff;cursor:pointer;font-size:0.88rem;color:#555;font-family:inherit;transition:all 0.15s}
+.btn:hover{background:#f0ede8;border-color:#aaa}
+.btn-primary{background:#7a6a5a;color:#fff;border-color:#7a6a5a}
+.btn-primary:hover{background:#6a5a4a}
+.counter{font-size:0.85rem;color:#888;min-width:80px;text-align:center}
+.progress-bar{height:6px;background:#ede9e3;border-radius:3px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{height:100%;background:#7a6a5a;border-radius:3px;transition:width 0.3s}
+.quiz-q{background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+.quiz-q .q-text{font-size:0.95rem;font-weight:600;color:#2a2a2a;margin-bottom:10px}
+.option{display:block;width:100%;text-align:left;padding:9px 14px;border:1px solid #e0ddd6;border-radius:8px;margin-bottom:6px;background:#fff;cursor:pointer;font-size:0.88rem;color:#444;font-family:inherit;transition:all 0.15s}
+.option:hover:not(:disabled){background:#f0ede8;border-color:#b0a090}
+.option.correct{background:#e4f4e8;color:#1a4a28;border-color:#5aaa70;font-weight:600}
+.option.wrong{background:#fde8e8;color:#6a1a1a;border-color:#cc4444}
+.option:disabled{cursor:default}
+.feedback{font-size:0.83rem;padding:8px 12px;border-radius:6px;margin-top:6px;display:none;line-height:1.5}
+.feedback.show{display:block}
+.feedback.ok{background:#e4f4e8;color:#1a4a28}
+.feedback.no{background:#fde8e8;color:#6a1a1a}
+.score-box{background:#7a6a5a;color:#fff;border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:1.5rem;display:none}
+.score-box .score-num{font-size:2.5rem;font-weight:700}
+.score-box .score-txt{font-size:0.95rem;opacity:0.9;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+th{background:#7a6a5a;color:#fff;padding:10px 12px;text-align:left;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid #ede9e3;vertical-align:top;color:#333}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#faf9f6}
+.tip-card{background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:1rem 1.25rem;margin-bottom:10px;border-left:4px solid #d4820a}
+.tip-card .tip-title{font-size:0.8rem;font-weight:700;color:#7a4a00;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px}
+.tip-card .tip-body{font-size:0.88rem;color:#444;line-height:1.6}
+.flow-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0.75rem 0}
+.flow-step{background:#fff;border:1px solid #c0b8a8;border-radius:8px;padding:8px 14px;font-size:0.82rem;font-weight:600;color:#4a3a2a;text-align:center}
+.flow-arrow{color:#aaa;font-size:1.1rem}
+.section-title{font-size:1.1rem;font-weight:700;color:#2a2a2a;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #ede9e3}
+@media(max-width:600px){
+  .tab{padding:10px 10px;font-size:0.8rem}
+  th,td{padding:7px 8px;font-size:0.78rem}
+  .fc-question{font-size:0.95rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LF 3.2 – Anatomie &amp; Physiologie der Verdauung</h1>
+  <p>Gesundheits- und Krankenpflege · Klausurvorbereitung</p>
+</header>
+<div class="exam-banner">📅 Klausur: 23. April 2026 um 8:00 Uhr (45 Minuten)</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showSection('organe')">🫁 Organe</button>
+  <button class="tab" onclick="showSection('karteikarten')">🃏 Karteikarten</button>
+  <button class="tab" onclick="showSection('quiz')">✏️ Quiz</button>
+  <button class="tab" onclick="showSection('tabelle')">📋 Übersichtstabelle</button>
+  <button class="tab" onclick="showSection('pflege')">🩺 Pflegetipps</button>
+  <button class="tab" onclick="showSection('verdauungsweg')">🔄 Verdauungsweg</button>
+</div>
+
+<!-- ORGANE -->
+<div id="organe" class="section active">
+  <p style="font-size:0.85rem;color:#888;margin-bottom:1rem">Klicke auf jedes Organ, um Details aufzuklappen.</p>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🦷</span>
+      <div><div class="organ-name">Mundhöhle &amp; Speicheldrüsen</div><div class="organ-lat">Cavitas oris / Glandulae salivariae</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Mechanische Zerkleinerung</span><span class="badge badge-blue">Enzym: Amylase</span>
+      <p><b>Funktion:</b> In der Mundhöhle werden die Speisen durch Kauen zerkleinert. Die Nahrung wird mit Speichel vermischt und dadurch angefeuchtet. Die Zunge formt den Speisebrei zu einem schluckbaren Bissen (Bolus) und löst den Schluckvorgang aus.</p>
+      <p><b>Speichel:</b> Täglich werden 500–1500 ml Mundspeichel (Saliva) produziert. Enthält das Enzym <b>Amylase</b>, das Stärke in Zucker aufspaltet. Wichtig für die Zahngesundheit. Speicheldrüsen sind exokrine Drüsen.</p>
+      <p style="margin-top:8px"><b>Große Speicheldrüsen (jeweils paarig):</b></p>
+      <p>• Ohrspeicheldrüse (Gl. parotidea) – die größten, je 20–30 g schwer</p>
+      <p>• Unterkieferspeicheldrüse (Gl. submandibularis) – bildet ca. 70% des Speichels</p>
+      <p>• Unterzungenspeicheldrüse (Gl. sublingualis)</p>
+      <p><b>Kleine Speicheldrüsen:</b> Ca. 600–1000 Stück, verstreut in der Mukosa von Lippen, Wangen und Gaumen.</p>
+      <p><b>Zunge (Lingua):</b> Durchmischt Nahrung, Geschmackswahrnehmung (süß, sauer, salzig, bitter, umami), wichtig fürs Schlucken und Sprechen. Zungenpapillen → Tastsinn, Temperatur- und Geschmackswahrnehmung.</p>
+      <div class="info-box"><b>Schluckvorgang (3 Phasen):</b><br>
+      1. Nahrung liegt auf der Zunge – Atemweg offen, Speiseröhre geschlossen.<br>
+      2. Zunge drückt gegen harten Gaumen → Nahrung in den Rachenbereich gepresst → Speiseröhre öffnet sich → Kehldeckel verschließt den Kehlkopfeingang.<br>
+      3. Nahrung gelangt in die Speiseröhre → Eingang schließt sich → Kehlkopfeingang öffnet sich wieder.</div>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🟠</span>
+      <div><div class="organ-name">Speiseröhre</div><div class="organ-lat">Ösophagus</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Nur Transport</span><span class="badge badge-blue">Peristaltik</span>
+      <p><b>Länge:</b> Ca. 25 cm langer, elastischer Muskelschlauch. Beginnt am Kehlkopf und endet am Mageneingang.</p>
+      <p><b>3 Engen (Lumenverengungen):</b></p>
+      <p>• Obere Enge (Ringknorpelenge)</p>
+      <p>• Aortenenge</p>
+      <p>• Zwerchfellenge</p>
+      <p><b>Peristaltik:</b> Abwechselnde Anspannung von innerer Ringmuskelschicht und äußerer Längsmuskelschicht → erzeugt eine Wellenbewegung → transportiert Nahrung Richtung Magen.</p>
+      <p><b>Lumen:</b> = innerer Hohlraum von röhrenförmigen Körpern.</p>
+      <div class="info-box">Kein Bauchfellüberzug → äußerste Schicht = <b>Adventitia</b> (nicht Serosa). Es findet keine Verdauung statt.</div>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🫀</span>
+      <div><div class="organ-name">Magen</div><div class="organ-lat">Gaster / Ventriculus</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Chemische Verdauung</span><span class="badge badge-blue">Enzyme: Lipase, Pepsinogen</span><span class="badge badge-red">pH 1–4</span>
+      <p><b>Lage &amp; Größe:</b> Ca. 1500 ml Fassungsvermögen. Liegt im linken Oberbauch.</p>
+      <p><b>Abschnitte:</b> Kardia (Mageneingang) · Fundus (kuppelförmiger Teil oberhalb der Kardia) · Corpus (Magenkörper) · Pylorus/Magenpförtner (Ausgang mit Sphinkter)</p>
+      <p><b>Funktion:</b> Nahrung wird mit Magensaft vermischt → entsteht Magenbrei (<b>Chymus</b>). Feste Nahrung bleibt 1–3 Stunden, sehr fettige Nahrung bis zu 7 Stunden im Magen. Portionsweise Abgabe in den Dünndarm.</p>
+      <p><b>Magensaft:</b> Ca. 2 L täglich. pH-Wert 1–4 (sehr sauer). Hauptbestandteil: Salzsäure (wirkt gegen Bakterien).</p>
+      <p style="margin-top:8px"><b>Zellarten der Magenschleimhaut:</b></p>
+      <p>• <b>Hauptzellen:</b> Bilden 2 Enzyme: <b>Magenlipase</b> (Fettverdauung) und <b>Pepsinogen</b> (Eiweißverdauung)</p>
+      <p>• <b>Belegzellen:</b> Bilden <b>Salzsäure</b> (HCl) + <b>Intrinsic Factor</b> (notwendig, um Vitamin B12 aufzunehmen)</p>
+      <p>• <b>Nebenzellen:</b> Stellen schützenden <b>Schleim</b> her</p>
+      <div class="warn-box"><b>Patho – Vitamin-B12-Mangel:</b> Bei Schädigung der Belegzellen → zu wenig Intrinsic Factor → Vitamin B12 kann nicht aufgenommen werden → Blutarmut (Anämie) und neurologische Störungen. Ursache kann z.B. Typ-A-Gastritis sein (Autoimmunerkrankung).</div>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🟡</span>
+      <div><div class="organ-name">Dünndarm</div><div class="organ-lat">Intestinum tenue</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Hauptresorptionsort</span><span class="badge badge-blue">Zotten vergrößern Oberfläche</span>
+      <p><b>Länge:</b> Ca. 3–5 m. Beginnt am Magenpförtner. Besteht aus 3 Abschnitten:</p>
+      <p style="margin-top:8px">🔹 <b>Duodenum (Zwölffingerdarm):</b> 25–30 cm, der kürzeste Abschnitt. Hier befindet sich die <b>Papilla duodeni major</b>, wo der große Gallengang (Leber) und der Bauchspeicheldrüsengang (Pankreas) münden → Galle + Pankreassaft werden in das Duodenum abgegeben und mischen sich mit dem Chymus. Brunner-Drüsen (nur im Duodenum!) → produzieren basisches Sekret (Bikarbonat + Schleim) → neutralisiert den sauren Chymus → schützt die Dünndarmschleimhaut. Ca. 2 L Sekret pro Tag.</p>
+      <p style="margin-top:8px">🔹 <b>Jejunum (Leerdarm):</b> 1–2 m lang. Hauptort der Nährstoffaufnahme.</p>
+      <p style="margin-top:8px">🔹 <b>Ileum (Krummdarm):</b> 2–3 m lang. Hier befindet sich die <b>Bauhin-Klappe</b> (verhindert, dass Keime aus dem Dickdarm in den Dünndarm aufsteigen). Viel lymphatisches Gewebe mit Lymphfollikeln → Immunabwehr gegen Krankheitserreger aus der Nahrung.</p>
+      <div class="info-box"><b>Zotten (Villi):</b> Fingerförmige Ausstülpungen der Darmschleimhaut → vergrößern die Resorptionsfläche enorm. Jede Zotte hat eigene kleine Blutgefäße → Nährstofftransport. Ca. 2–10 Stunden, bis der Chymus den Dickdarm erreicht.</div>
+      <p style="margin-top:8px"><b>Abbauprodukte im Dünndarm:</b></p>
+      <p>• Kohlenhydrate → Einfachzucker (Glukose, Fruktose, Galaktose)</p>
+      <p>• Proteine → Aminosäuren und kurze Peptide</p>
+      <p>• Fette → Monoglyzeride, Fettsäuren (für Fette wird Galle benötigt!)</p>
+      <p><b>Ballaststoffe:</b> Stoffe, die im Dünndarm nicht verdaut werden können. Quellen auf im Verdauungstrakt, fördern Sättigungsgefühl.</p>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🔵</span>
+      <div><div class="organ-name">Dickdarm</div><div class="organ-lat">Intestinum crassum</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Wasserentzug</span><span class="badge badge-blue">Stuhlbildung</span><span class="badge badge-amber">Vitamin K</span>
+      <p><b>Länge:</b> Ca. 1,5 m lang. Keine Zotten vorhanden. Hier entsteht aus dem Chymus der Stuhl (Fäzes).</p>
+      <p><b>Funktion:</b> Dem Chymus wird Wasser entzogen → Stuhlbildung. Darminhalt wird durch Bakterien der Dickdarmflora zersetzt. Ballaststoffe werden aufgespalten. Vitamin K wird hier gebildet.</p>
+      <p><b>Abschnitte:</b></p>
+      <p>• Blinddarm (Zäkum) – ca. 7 cm, mit Wurmfortsatz (Appendix vermiformis)</p>
+      <p>• Kolon: Colon ascendens → Colon transversum → Colon descendens → Colon sigmoideum (S-förmig)</p>
+      <p>• Rektum (Mastdarm) – ca. 15 cm, mit Ampulle (speichert Stuhl bis zum nächsten Stuhlgang)</p>
+      <p>• Analkanal – ca. 4 cm, endet mit dem After</p>
+      <p><b>Darmflora:</b> Viele Mikroorganismen, überwiegend Anaerobier (leben ohne Sauerstoff).</p>
+      <p><b>Kontinenz:</b> 2 Schließmuskeln: M. sphincter ani internus (innen) + M. sphincter ani externus (außen). Kinder können den äußeren ab ca. 3 Jahren willentlich steuern.</p>
+      <p><b>Defäkation:</b> Stuhl in Ampulle → Dehnungssensoren → Signal übers Rückenmark ans Gehirn → Stuhldrang.</p>
+      <p><b>Normale Stuhlfrequenz:</b> 3× täglich bis 3× wöchentlich (wenn keine Beschwerden). Menge ca. 150–350 g/Tag.</p>
+      <div class="info-box"><b>Braune Farbe des Stuhls:</b> Rote Blutkörperchen werden abgebaut → Hämoglobin frei → Bilirubin (Gallenfarbstoff) entsteht → in der Leber verstoffwechselt → gelangt mit der Galle in den Darm → Darmbakterien bauen es ab → <b>Sterkobilin</b> → braune Farbe.</div>
+      <div class="warn-box"><b>Gelbsucht (Ikterus):</b> Gelbliche Verfärbung von Haut, Schleimhäuten und Augen. Entsteht, wenn Bilirubin nicht ausgeschieden werden kann (z.B. Lebererkrankung oder Gallenstau).</div>
+      <div class="warn-box"><b>Wichtig für die Pflege – Antibiotika:</b> Antibiotika können nicht zwischen krankmachenden und nützlichen Darmbakterien unterscheiden → Darmflora wird gestört → weniger Ballaststoffabbau → osmotischer Druck steigt → weniger Wasserresorption → flüssiger Stuhl (Durchfall).</div>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🟤</span>
+      <div><div class="organ-name">Leber</div><div class="organ-lat">Hepar</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Entgiftung</span><span class="badge badge-blue">Gallenproduktion</span><span class="badge badge-amber">Stoffwechsel</span>
+      <p><b>Gewicht:</b> Ca. 1,5–2 kg. 4 Leberlappen.</p>
+      <p><b>Funktionen:</b></p>
+      <p>• Bildung der <b>Galle</b> (ca. 850 ml täglich) → Beteiligung an der Fettverdauung</p>
+      <p>• <b>Entgiftung</b> (Abbau toxischer Substanzen)</p>
+      <p>• Bildung von <b>Blutgerinnungsfaktoren</b></p>
+      <p>• Bildung von <b>Plasmaproteinen</b> (z.B. Albumin)</p>
+      <p>• <b>Speicherorgan</b> für Glukose (als Glykogen), Vitamine, Eisen</p>
+      <p>• <b>Blutzuckerregulation</b> (Glukoneogenese – durch Glukagon gefördert, durch Insulin gehemmt)</p>
+      <p>• Umbau von Kohlenhydraten in Fett und Proteine in Kohlenhydrate</p>
+      <p><b>Pfortader (V. portae):</b> Transportiert nährstoffreiches Blut von den Verdauungsorganen und der Milz zur Leber (ca. 6 cm lang). Im Kapillargebiet der Leber werden Nährstoffe an Leberzellen abgegeben → das Blut fließt dann über Lebervene → untere Hohlvene → Lunge.</p>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🟢</span>
+      <div><div class="organ-name">Gallenblase</div><div class="organ-lat">Vesica biliaris</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Gallenspeicherung</span><span class="badge badge-blue">Gallekonzentrierung</span>
+      <p><b>Form:</b> Birnenförmig. Fasst ca. 50 ml Galle. Gemeinsamer Gallengang: <b>Ductus choledochus</b>.</p>
+      <p><b>Funktion:</b> Speichert einen Teil der Leber-Galle und dickt sie ein (Flüssigkeit wird entzogen → Konzentration: 10 ml Blasengalle = 100 ml Lebergalle). Bei Bedarf wird Galle ins Duodenum abgegeben.</p>
+      <p><b>Warum brauchen wir Galle?</b> Um das Fett aus der Nahrung wasserlöslich zu machen (Emulgierung) → leichtere Verdauung.</p>
+      <div class="warn-box"><b>Gallensteine:</b> Entstehen, wenn die Galle zu viel Cholesterin enthält. Gelangen Steine in den Gallengang → Galle kann nicht abfließen → Gallenstau.</div>
+      <div class="info-box"><b>Warum müssen Patienten beim Bauchultraschall nüchtern sein?</b> Ohne Nahrung findet keine Verdauung statt → keine Galle wird benötigt → Gallenblase bleibt mit Galle gefüllt → im Ultraschall besser sichtbar.</div>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">🟡</span>
+      <div><div class="organ-name">Bauchspeicheldrüse</div><div class="organ-lat">Pankreas</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">Exokrin: Verdauungssaft</span><span class="badge badge-blue">Endokrin: Hormone</span>
+      <p><b>Größe:</b> 13–17 cm, 70–90 g. Abschnitte: Pankreaskopf · Pankreaskörper · Pankreasschwanz. Ausführungsgang: <b>Ductus pancreaticus</b> → mündet auf der Papilla duodeni major ins Duodenum.</p>
+      <p><b>2 Hauptaufgaben:</b></p>
+      <p>🔸 <b>Exokrine Funktion:</b> Bildung des Pankreassafts mit fett-, eiweiß- und kohlenhydratspaltenden Enzymen. Die Enzyme werden in inaktiver Form produziert und erst im Dünndarm aktiviert (sonst würde sich das Pankreas selbst verdauen!).</p>
+      <p>🔸 <b>Endokrine Funktion:</b> Die <b>Langerhans-Inseln</b> produzieren: <b>Insulin</b> (senkt den Blutzucker) und <b>Glukagon</b> (hebt den Blutzucker).</p>
+      <p><b>Insulin:</b> Sorgt dafür, dass Glukose aus dem Blut in Muskel-, Leber- und Fettzellen aufgenommen wird. Wird besonders während und nach dem Essen freigesetzt.</p>
+    </div>
+  </div>
+
+  <div class="organ-card">
+    <div class="organ-header" onclick="toggleOrgan(this)">
+      <span class="organ-icon">📐</span>
+      <div><div class="organ-name">Wandaufbau des Verdauungstrakts</div><div class="organ-lat">Alle Organe</div></div>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="organ-body">
+      <span class="badge badge-green">3 universelle Schichten</span>
+      <p><b>Von innen nach außen (bei allen Verdauungsorganen):</b></p>
+      <p>1. <b>Mukosa</b> – innere Schleimhautschicht</p>
+      <p>2. <b>Submukosa</b> – Bindegewebsschicht</p>
+      <p>3. <b>Muskularis</b> – 2 oder 3 Schichten glatte Muskulatur (Ringmuskulatur + Längsmuskulatur)</p>
+      <p style="margin-top:8px"><b>Äußerste Schicht – je nach Lage:</b></p>
+      <p>• <b>Subserosa + Serosa:</b> Bei Organen, die mit Bauchfell (Peritoneum) überzogen sind</p>
+      <p>• <b>Adventitia:</b> Bei Organen OHNE Bauchfellüberzug (z.B. Speiseröhre, Enddarm, Teile des Dickdarms)</p>
+    </div>
+  </div>
+</div>
+
+<!-- KARTEIKARTEN -->
+<div id="karteikarten" class="section">
+  <div class="fc-area">
+    <p style="font-size:0.85rem;color:#888;margin-bottom:1rem">Klicke auf die Karte, um die Antwort aufzudecken. Gehe alle Karten vor der Klausur durch!</p>
+    <div class="progress-bar"><div class="progress-fill" id="fc-progress" style="width:0%"></div></div>
+    <div class="fc-card" id="fc-card" onclick="flipCard()">
+      <div class="fc-label">Frage <span id="fc-num">1</span></div>
+      <div class="fc-question" id="fc-q">Wird geladen...</div>
+      <div class="fc-answer" id="fc-a"></div>
+      <div class="fc-hint" id="fc-hint">Klicken, um die Antwort zu sehen</div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn" onclick="prevCard()">← Zurück</button>
+      <span class="counter" id="fc-counter">1 / 31</span>
+      <button class="btn btn-primary" onclick="nextCard()">Weiter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="score-box" id="score-box">
+    <div class="score-num" id="score-num"></div>
+    <div class="score-txt" id="score-txt"></div>
+  </div>
+  <div id="quiz-container"></div>
+  <button class="btn btn-primary" style="margin-top:1rem" onclick="startQuiz()">↺ Quiz neu starten</button>
+</div>
+
+<!-- TABELLE -->
+<div id="tabelle" class="section">
+  <p style="font-size:0.85rem;color:#888;margin-bottom:1rem">Vollständige Übersichtstabelle der Verdauungsorgane – wie auf deinem Moodle-Arbeitsblatt.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Organ</th>
+        <th>Lateinisch</th>
+        <th>Funktion (was passiert hier?)</th>
+        <th>Wichtige Enzyme/Sekrete</th>
+        <th>Besonderheiten</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Mundhöhle + Speicheldrüsen</b></td>
+        <td>Cavitas oris / Glandulae salivariae</td>
+        <td>Mechanische Zerkleinerung, Vermischung mit Speichel, Bolus-Bildung, Schluckvorgang eingeleitet</td>
+        <td>Amylase (Stärke → Zucker)</td>
+        <td>500–1500 ml Speichel/Tag; 3 große Drüsenpaare; Zunge: 5 Geschmacksqualitäten</td>
+      </tr>
+      <tr>
+        <td><b>Speiseröhre</b></td>
+        <td>Ösophagus</td>
+        <td>Transport der Nahrung durch Peristaltik zum Magen</td>
+        <td>Keine</td>
+        <td>25 cm; 3 Engen; Peristaltik; äußerste Schicht = Adventitia (kein Bauchfell)</td>
+      </tr>
+      <tr>
+        <td><b>Magen</b></td>
+        <td>Gaster</td>
+        <td>Nahrung wird mit Magensaft vermischt → Chymus. Portionsweise Abgabe in Dünndarm</td>
+        <td>Magenlipase, Pepsinogen (Hauptzellen); HCl + Intrinsic Factor (Belegzellen); Schleim (Nebenzellen)</td>
+        <td>~1500 ml; pH 1–4; feste Nahrung 1–3 h, fettige bis 7 h; Kardia, Fundus, Corpus, Pylorus</td>
+      </tr>
+      <tr>
+        <td><b>Dünndarm</b></td>
+        <td>Intestinum tenue</td>
+        <td>Hauptverdauung + Resorption aller Nährstoffe (Zucker, Aminosäuren, Fettsäuren, Vitamine)</td>
+        <td>Pankreasenzyme (Lipase, Trypsin, Amylase); Galle (Fettemulgierung); Brunner-Drüsen (Neutralisierung)</td>
+        <td>3–5 m; Zotten (Villi); Brunner-Drüsen nur im Duodenum; Bauhin-Klappe im Ileum; 2–10 h Transitzeit</td>
+      </tr>
+      <tr>
+        <td><b>Dickdarm</b></td>
+        <td>Intestinum crassum</td>
+        <td>Wasserentzug, Stuhlbildung, Vitamin-K-Produktion, Ballaststoffabbau durch Darmflora</td>
+        <td>Darmbakterien (Anaerobier)</td>
+        <td>~1,5 m; keine Zotten; Appendix am Blinddarm; Darmflora; 2 Schließmuskel; Sterkobilin = braune Farbe</td>
+      </tr>
+      <tr>
+        <td><b>Leber</b></td>
+        <td>Hepar</td>
+        <td>Entgiftung, Gallenproduktion, Stoffwechsel (KH, Fett, Protein), Speicherung, Blutproteine, Glukoseregulation</td>
+        <td>Galle (~850 ml/Tag)</td>
+        <td>1,5–2 kg; 4 Leberlappen; Pfortader bringt Nährstoffe; Glukoneogenese (durch Glukagon)</td>
+      </tr>
+      <tr>
+        <td><b>Gallenblase</b></td>
+        <td>Vesica biliaris</td>
+        <td>Speicherung und Eindickung der Lebergalle; bei Bedarf Abgabe ins Duodenum</td>
+        <td>Galle (von der Leber produziert)</td>
+        <td>Birnenförmig; ~50 ml Fassungsvermögen; Ductus choledochus; 10 ml Blasengalle = 100 ml Lebergalle</td>
+      </tr>
+      <tr>
+        <td><b>Bauchspeicheldrüse</b></td>
+        <td>Pankreas</td>
+        <td>Exokrin: Verdauungssaft (Pankreassaft) · Endokrin: Insulin + Glukagon produzieren</td>
+        <td>Lipase, Trypsin, Amylase (inaktiv, erst im Dünndarm aktiv); Insulin; Glukagon</td>
+        <td>13–17 cm; Langerhans-Inseln; Enzyme in inaktiver Form (Schutz vor Selbstverdauung)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:2rem;margin-bottom:1rem;font-size:1rem;color:#2a2a2a">Ernährungsformen</h3>
+  <table>
+    <thead><tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
+    <tbody>
+      <tr><td><b>Enterale Ernährung</b></td><td>Ernährung über den Gastrointestinaltrakt</td><td>Normale Nahrungsaufnahme oder Sondenernährung</td></tr>
+      <tr><td><b>Parenterale Ernährung</b></td><td>Ernährung unter Umgehung des Verdauungssystems (ohne Darm)</td><td>Infusionslösung: Aminosäurenlösung + Glukoselösung (42%) + Lipidemulsion</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- PFLEGETIPPS -->
+<div id="pflege" class="section">
+  <p style="font-size:0.85rem;color:#888;margin-bottom:1rem">Diese klinischen Zusammenhänge stammen direkt aus der Präsentation und sind klausurrelevant!</p>
+
+  <div class="tip-card">
+    <div class="tip-title">💊 Antibiotika → Durchfall</div>
+    <div class="tip-body">Antibiotika können nicht zwischen krankmachenden Bakterien und nützlichen Darmbaktieren unterscheiden. Einige Darmbaktieren der Darmflora werden getötet → Darmflora kommt ins Ungleichgewicht → weniger Ballaststoffabbau → höherer osmotischer Druck → weniger Wasser aus dem Dickdarm resorbiert → Stuhl wird flüssiger (Durchfall).</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">🧬 Vitamin-B12-Mangel durch Belegzellschädigung</div>
+    <div class="tip-body">Werden Belegzellen (z.B. bei Typ-A-Gastritis, einer Autoimmunerkrankung) geschädigt, können sie keinen ausreichenden Intrinsic Factor mehr bilden. Als Folge wird kein Vitamin B12 mehr aufgenommen – auch wenn es in der Nahrung vorhanden ist. Vitamin B12 ist für die Blutbildung und die Nervenfunktion wichtig → Anämie + neurologische Störungen.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">👁️ Gelbsucht (Ikterus)</div>
+    <div class="tip-body">Gelbliche Verfärbung der Haut, Schleimhäute und Augen. Entsteht, wenn Bilirubin nicht ausgeschieden werden kann (z.B. durch Funktionseinschränkung der Leber oder Blockade des Gallengangs durch Gallensteine).</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">🪨 Gallensteine</div>
+    <div class="tip-body">Entstehen, wenn die Galle zu viel Cholesterin enthält. Gelangen Gallensteine in den Gallengang, kann die Galle nicht mehr abfließen → Gallenstau. Dies kann zu Schmerzen (Gallenkolik) und Gelbsucht führen.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">💉 Einlauf (Klysma)</div>
+    <div class="tip-body">Bei einem Einlauf sollten Patienten möglichst auf der linken Seite liegen. Die Flüssigkeit kann dann der Schwerkraft folgen und leichter in das Colon sigmoideum gelangen.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">🔊 Bauchultraschall – warum nüchtern?</div>
+    <div class="tip-body">Ohne Nahrung findet keine Verdauung statt. Galle wird nicht benötigt → die Gallenblase bleibt mit gespeicherter Galle gefüllt → sie ist im Ultraschall besser sichtbar und kann besser beurteilt werden (z.B. Gallensteinnachweis).</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">👶 Kontinenz bei Kindern</div>
+    <div class="tip-body">Kinder können den äußeren Schließmuskel (M. sphincter ani externus) ab einem Alter von ca. 3 Jahren willentlich steuern. Erst dann ist eine bewusste Kontrolle des Stuhlgangs möglich.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">💩 Braune Farbe des Stuhls</div>
+    <div class="tip-body">Rote Blutkörperchen werden abgebaut → Hämoglobin (roter Blutfarbstoff) wird frei → Abbauprodukt ist Bilirubin (Gallenfarbstoff) → in der Leber verstoffwechselt → gelangt mit der Galle in den Darm → Darmbaktieren bauen es ab → Sterkobilin entsteht → Sterkobilin ist für die braune Farbe des Stuhls verantwortlich.</div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-title">📊 Normwerte Stuhl</div>
+    <div class="tip-body">Normale Stuhlfrequenz: 3× täglich bis 3× wöchentlich (wenn keine Beschwerden bestehen). Menge: ca. 150–350 g pro Tag. Zusammensetzung: unverdauliche Nahrungsbestandteile + abgestoßene Zellen der Darmschleimhaut + Darmbakterien.</div>
+  </div>
+</div>
+
+<!-- VERDAUUNGSWEG -->
+<div id="verdauungsweg" class="section">
+  <div class="section-title">Der Weg der Nahrung durch den Körper</div>
+  <div class="flow-row">
+    <div class="flow-step">Mundhöhle<br><small>Kauen, Amylase, Bolus</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Rachen<br><small>Schluckvorgang</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Speiseröhre<br><small>Peristaltik</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Magen<br><small>Magensaft, Chymus</small></div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-step">Duodenum<br><small>Galle + Pankreassaft</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Jejunum<br><small>Hauptresorption</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Ileum<br><small>Bauhin-Klappe</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Dickdarm<br><small>Wasserentzug</small></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Rektum → After<br><small>Defäkation</small></div>
+  </div>
+
+  <div style="margin-top:2rem" class="section-title">Oberer vs. Unterer Verdauungstrakt</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:0.5rem">
+    <div style="background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:1rem">
+      <div style="font-weight:700;color:#7a6a5a;margin-bottom:8px">⬆️ Oberer Verdauungstrakt</div>
+      <p style="font-size:0.88rem">• Mundhöhle (Cavitas oris)</p>
+      <p style="font-size:0.88rem">• Speiseröhre (Ösophagus)</p>
+      <p style="font-size:0.88rem">• Magen (Gaster)</p>
+      <p style="font-size:0.88rem">• Zwölffingerdarm (Duodenum)</p>
+    </div>
+    <div style="background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:1rem">
+      <div style="font-weight:700;color:#7a6a5a;margin-bottom:8px">⬇️ Unterer Verdauungstrakt</div>
+      <p style="font-size:0.88rem">• Leerdarm (Jejunum)</p>
+      <p style="font-size:0.88rem">• Krummdarm (Ileum)</p>
+      <p style="font-size:0.88rem">• Dickdarm (Kolon)</p>
+      <p style="font-size:0.88rem">• Mastdarm (Rektum)</p>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem" class="section-title">Enzyme auf einen Blick</div>
+  <table>
+    <thead><tr><th>Enzym</th><th>Wo produziert?</th><th>Spaltet was auf?</th></tr></thead>
+    <tbody>
+      <tr><td><b>Amylase</b></td><td>Speichel + Pankreas</td><td>Stärke (Kohlenhydrate) → Einfachzucker</td></tr>
+      <tr><td><b>Pepsinogen / Pepsin</b></td><td>Hauptzellen des Magens</td><td>Eiweiße (Proteine) → Peptide</td></tr>
+      <tr><td><b>Magenlipase / Pankreaslipase</b></td><td>Hauptzellen des Magens / Pankreas</td><td>Fette (Triglyceride) → Fettsäuren + Glycerol</td></tr>
+      <tr><td><b>Trypsin</b></td><td>Pankreas (inaktiv als Trypsinogen)</td><td>Eiweiße → Aminosäuren</td></tr>
+      <tr><td><b>HCl (Salzsäure)</b></td><td>Belegzellen des Magens</td><td>Kein Enzym! Tötet Bakterien, aktiviert Pepsinogen</td></tr>
+      <tr><td><b>Intrinsic Factor</b></td><td>Belegzellen des Magens</td><td>Kein Enzym! Notwendig für Vitamin-B12-Aufnahme</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='karteikarten'&&!fcInit){initFC();}
+  if(id==='quiz'&&!quizInit){startQuiz();}
+}
+function toggleOrgan(header){
+  const body=header.nextElementSibling;
+  const icon=header.querySelector('.toggle-icon');
+  body.classList.toggle('open');
+  icon.textContent=body.classList.contains('open')?'▲':'▼';
+}
+
+const cards=[
+  {f:"Was bedeutet Verdauung?",a:"1. Mechanische Zerkleinerung der Nahrung\n2. Chemische Zerkleinerung durch Enzyme in einzelne Bestandteile\n3. Aufnahme (Resorption) der Bestandteile über die Darmschleimhaut ins Blut\n4. Unverdauliche Bestandteile werden als Stuhl ausgeschieden"},
+  {f:"Was ist ein Enzym?",a:"Ein Enzym ist meist ein Protein, das Stoffwechselvorgänge im Körper beschleunigt. Enzyme erkennt man oft an der Endung '-ase' (z.B. Amylase, Lipase)."},
+  {f:"Welches Enzym enthält der Speichel und was bewirkt es?",a:"Amylase – sie spaltet Stärke (Kohlenhydrate) in Zucker auf. Dies ist der Beginn der Kohlenhydratverdauung."},
+  {f:"Wie viel Speichel wird täglich produziert?",a:"Täglich werden ca. 500–1500 ml Mundspeichel (Saliva) produziert."},
+  {f:"Nenne die 3 großen paarigen Speicheldrüsen.",a:"1. Ohrspeicheldrüse (Gl. parotidea) – die größten, je 20–30 g\n2. Unterkieferspeicheldrüse (Gl. submandibularis) – bildet ca. 70% des Speichels\n3. Unterzungenspeicheldrüse (Gl. sublingualis)"},
+  {f:"Beschreibe den Schluckvorgang in 3 Phasen.",a:"Phase 1: Nahrung liegt auf der Zunge – Atemweg offen, Eingang zur Speiseröhre geschlossen.\nPhase 2: Zunge drückt gegen harten Gaumen → Nahrung in den Rachen gepresst → Speiseröhre öffnet sich → Kehldeckel verschließt den Kehlkopfeingang.\nPhase 3: Nahrung gelangt in die Speiseröhre → Eingang schließt sich → Kehlkopfeingang öffnet sich wieder."},
+  {f:"Was ist Peristaltik?",a:"Wellenbewegung in der Speiseröhre (und im Darm), die durch abwechselnde Anspannung von innerer Ringmuskelschicht und äußerer Längsmuskelschicht entsteht. Transportiert Nahrung Richtung Magen."},
+  {f:"Nenne die 3 Engen der Speiseröhre.",a:"1. Obere Enge (Ringknorpelenge)\n2. Aortenenge\n3. Zwerchfellenge"},
+  {f:"Was ist der Chymus?",a:"Der Magenbrei – entsteht im Magen durch Vermischung der Nahrung mit dem Magensaft. Wird portionsweise in den Dünndarm abgegeben."},
+  {f:"Was produzieren die 3 Zellarten der Magenschleimhaut?",a:"• Hauptzellen: Magenlipase (Fettverdauung) + Pepsinogen (Eiweißverdauung)\n• Belegzellen: Salzsäure (HCl) + Intrinsic Factor (für Vitamin-B12-Aufnahme)\n• Nebenzellen: schützenden Schleim"},
+  {f:"Was ist der Magensaft?",a:"Ca. 2 L täglich. pH-Wert 1–4 (sehr sauer). Hauptbestandteil: Salzsäure (wirkt gegen Bakterien). Produziert von den Magendrüsen in der Magenschleimhaut."},
+  {f:"Was ist der Intrinsic Factor und warum ist er wichtig?",a:"Er wird von den Belegzellen des Magens produziert und ist notwendig, um Vitamin B12 aus der Nahrung aufzunehmen. Ohne Intrinsic Factor → kein B12 → Anämie + neurologische Störungen."},
+  {f:"Nenne die 3 Abschnitte des Dünndarms.",a:"1. Duodenum (Zwölffingerdarm, 25–30 cm)\n2. Jejunum (Leerdarm, 1–2 m)\n3. Ileum (Krummdarm, 2–3 m)"},
+  {f:"Was ist die Papilla duodeni major?",a:"Eine Struktur im Duodenum, an der der große Gallengang (aus Leber/Gallenblase) und der Bauchspeicheldrüsengang (Ductus pancreaticus) in den Dünndarm münden."},
+  {f:"Wozu dienen die Zotten (Villi) im Dünndarm?",a:"Die fingerförmigen Ausstülpungen der Darmschleimhaut vergrößern die Oberfläche für die Resorption (Nährstoffaufnahme) enorm. Jede Zotte hat eigene Blutgefäße für den Abtransport der Nährstoffe."},
+  {f:"Was machen die Brunner-Drüsen?",a:"Befinden sich in der Submukosa des Duodenums (nur dort!). Produzieren ein basisches Sekret aus Bikarbonat und Schleim → neutralisiert den sauren Chymus aus dem Magen → schützt die Dünndarmschleimhaut."},
+  {f:"Nenne die 4 Abschnitte des Kolons.",a:"1. Colon ascendens (aufsteigend)\n2. Colon transversum (quer verlaufend)\n3. Colon descendens (absteigend)\n4. Colon sigmoideum (S-förmig)"},
+  {f:"Was passiert im Dickdarm?",a:"Dem Chymus wird Wasser entzogen → Stuhlbildung. Darmbaktieren zersetzen den Darminhalt und spalten Ballaststoffe auf. Vitamin K wird gebildet. Keine Zotten vorhanden."},
+  {f:"Woher kommt die braune Farbe des Stuhls?",a:"Sterkobilin ist verantwortlich. Ablauf: Rote Blutkörperchen abgebaut → Hämoglobin frei → Bilirubin entsteht → in der Leber verstoffwechselt → Galle in den Darm → Darmbaktieren bauen Bilirubin ab → Sterkobilin entsteht."},
+  {f:"Was ist Gelbsucht (Ikterus)?",a:"Gelbliche Verfärbung von Haut, Schleimhäuten und Augen. Ursache: Bilirubin wird nicht ausgeschieden (z.B. bei Lebererkrankung oder Gallenstau durch Gallensteine)."},
+  {f:"Nenne 5 Funktionen der Leber.",a:"1. Gallenproduktion (~850 ml/Tag)\n2. Entgiftung toxischer Substanzen\n3. Bildung von Blutgerinnungsfaktoren\n4. Bildung von Plasmaproteinen (z.B. Albumin)\n5. Speicherorgan für Glukose (Glykogen), Vitamine, Eisen\n6. Blutzuckerregulation (Glukoneogenese)"},
+  {f:"Was ist die Pfortader (V. portae)?",a:"Transportiert nährstoffreiches Blut von den Verdauungsorganen und der Milz zur Leber. Blutweg: Darm → Pfortader → Leber → Lebervene → untere Hohlvene → Lunge."},
+  {f:"Was macht die Gallenblase?",a:"Speichert und konzentriert die von der Leber produzierte Galle (~50 ml Fassungsvermögen). Gibt Galle bei Bedarf über den Ductus choledochus ins Duodenum ab. 10 ml konzentrierte Galle = 100 ml Lebergalle."},
+  {f:"Warum brauchen wir Galle?",a:"Galle emulgiert Fette – macht sie wasserlöslich – damit sie leichter verdaut und resorbiert werden können."},
+  {f:"Nenne die 2 Hauptaufgaben des Pankreas.",a:"1. EXOKRIN: Produktion von Pankreassaft mit fett-, eiweiß- und kohlenhydratspaltenden Enzymen\n2. ENDOKRIN: Langerhans-Inseln produzieren Insulin (senkt Blutzucker) und Glukagon (hebt Blutzucker)"},
+  {f:"Warum werden die Pankreasenzyme in inaktiver Form produziert?",a:"Um zu verhindern, dass das Pankreas sich selbst verdaut. Die Enzyme werden erst im Dünndarm aktiviert."},
+  {f:"Was ist Insulin und wann wird es ausgeschüttet?",a:"Insulin senkt den Blutzucker, indem es die Aufnahme von Glukose in Muskel-, Leber- und Fettzellen fördert. Wird besonders während und nach dem Essen ausgeschüttet (wenn Blutzucker am höchsten)."},
+  {f:"Nenne die 3 universellen Wandschichten des Verdauungstrakts.",a:"Von innen nach außen:\n1. Mukosa (Schleimhautschicht)\n2. Submukosa (Bindegewebsschicht)\n3. Muskularis (glatte Muskulatur, 2–3 Schichten)"},
+  {f:"Was ist der Unterschied zwischen Serosa und Adventitia?",a:"Serosa (+ Subserosa): äußerste Schicht bei Organen MIT Bauchfellüberzug (Peritoneum).\nAdventitia: äußerste Schicht bei Organen OHNE Bauchfellüberzug (z.B. Speiseröhre, Enddarm, Teile des Dickdarms)."},
+  {f:"Oberer vs. Unterer Verdauungstrakt – welche Organe gehören dazu?",a:"Oberer Verdauungstrakt: Mundhöhle, Speiseröhre, Magen, Duodenum.\nUnterer Verdauungstrakt: Jejunum, Ileum, Dickdarm (Kolon), Rektum."},
+  {f:"Welche Nährstoffe benötigt der Körper?",a:"Kohlenhydrate · Fette · Eiweiße (Proteine) · Vitamine · Mineralstoffe (z.B. Natrium, Kalium) · Wasser · Ballaststoffe. Glukose ist der Hauptenergielieferant der Zellen!"}
+];
+
+let fcI=0,fcFlipped=false,fcInit=false,quizInit=false;
+function initFC(){fcInit=true;showCard();}
+function showCard(){
+  const c=cards[fcI];
+  document.getElementById('fc-q').textContent=c.f;
+  document.getElementById('fc-a').textContent=c.a;
+  document.getElementById('fc-a').classList.remove('show');
+  document.getElementById('fc-num').textContent=fcI+1;
+  document.getElementById('fc-counter').textContent=(fcI+1)+' / '+cards.length;
+  document.getElementById('fc-hint').style.display='block';
+  document.getElementById('fc-progress').style.width=((fcI+1)/cards.length*100)+'%';
+  fcFlipped=false;
+}
+function flipCard(){
+  const a=document.getElementById('fc-a');
+  a.classList.toggle('show');
+  document.getElementById('fc-hint').style.display=a.classList.contains('show')?'none':'block';
+}
+function nextCard(){fcI=(fcI+1)%cards.length;showCard();}
+function prevCard(){fcI=(fcI-1+cards.length)%cards.length;showCard();}
+
+const quiz=[
+  {f:"Welche Zellart im Magen produziert den Intrinsic Factor?",o:["Hauptzellen","Belegzellen","Nebenzellen","Langerhans-Zellen"],a:1,e:"Belegzellen (Parietalzellen) produzieren sowohl Salzsäure (HCl) ALS AUCH den Intrinsic Factor."},
+  {f:"Wo münden der Gallengang und der Bauchspeicheldrüsengang in den Darm?",o:["Pylorus","Papilla duodeni major","Bauhin-Klappe","Papilla duodeni minor"],a:1,e:"Beide Gänge münden an der Papilla duodeni major im Duodenum."},
+  {f:"Was spaltet die Amylase auf?",o:["Fette","Eiweiße","Stärke (Kohlenhydrate)","Vitamin B12"],a:2,e:"Amylase (im Speichel und im Pankreassaft) spaltet Stärke → Einfachzucker."},
+  {f:"Warum verursachen Antibiotika häufig Durchfall?",o:["Antibiotika beschleunigen die Peristaltik","Antibiotika zerstören die Darmflora → weniger Ballaststoffabbau → mehr Wasser im Stuhl","Antibiotika hemmen die Gallenproduktion","Antibiotika schädigen die Dünndarmzotten"],a:1,e:"Antibiotika töten auch nützliche Darmbakterien. Ohne Darmflora werden Ballaststoffe nicht abgebaut → osmotischer Druck steigt → weniger Wasserresorption → flüssiger Stuhl."},
+  {f:"Was verhindert die Bauhin-Klappe (Ileozäkalklappe)?",o:["Sie verbindet Magen mit Duodenum","Sie verhindert, dass Bakterien aus dem Dickdarm in den Dünndarm aufsteigen","Sie verschließt den Analkanal","Sie kontrolliert den Gallenfluss"],a:1,e:"Die Bauhin-Klappe liegt am Übergang von Ileum zu Blinddarm und verhindert, dass Keime der Dickdarmflora in den Dünndarm aufsteigen."},
+  {f:"Wie lautet die normale Stuhlfrequenz?",o:["Einmal täglich","3× täglich bis 3× wöchentlich","Mindestens einmal wöchentlich","Alle 2 Tage"],a:1,e:"3× täglich bis 3× wöchentlich gilt als normal, wenn keine Beschwerden bestehen."},
+  {f:"Welches Organ produziert täglich ca. 850 ml Galle?",o:["Gallenblase","Pankreas","Leber","Duodenum"],a:2,e:"Die Leber produziert ~850 ml Galle täglich. Die Gallenblase speichert und konzentriert sie nur."},
+  {f:"Warum werden Pankreasenzyme in inaktiver Form produziert?",o:["Sie sind zu groß für den Ausführungsgang","Sie würden sonst das Pankreas selbst verdauen","Sie benötigen Galle zur Aktivierung","Sie werden zuerst in der Leber gespeichert"],a:1,e:"Wenn die Enzyme bereits im Pankreas aktiv wären, würden sie das Pankreasgewebe zersetzen (Selbstverdauung). Aktivierung erfolgt erst im Dünndarm."},
+  {f:"Was ist die Funktion der Ampulle im Mastdarm (Rektum)?",o:["Sie produziert Schleim für den Stuhl","Sie speichert den Stuhl bis zum nächsten Stuhlgang","Sie resorbiert Wasser aus dem Stuhl","Sie kontrolliert den Schließmuskel"],a:1,e:"Die Ampulla recti speichert Stuhl. Wenn sie sich füllt, werden Dehnungsrezeptoren aktiviert → Signal ans Gehirn → Stuhldrang."},
+  {f:"Warum müssen Patienten beim Bauchultraschall nüchtern sein?",o:["Essen würde die Ultraschallwellen stören","Die Gallenblase ist nur gefüllt (und sichtbar), wenn keine Galle ausgeschüttet wird","Der Magenlärm stört","Die Leber schrumpft nach dem Essen"],a:1,e:"Ohne Nahrung findet keine Verdauung statt → keine Galle wird ausgeschüttet → Gallenblase bleibt mit gespeicherter Galle gefüllt → besser im Ultraschall sichtbar."},
+  {f:"Welches Hormon senkt den Blutzucker?",o:["Glukagon","Cortisol","Insulin","Pepsin"],a:2,e:"Insulin (aus den Beta-Zellen der Langerhans-Inseln) senkt den Blutzucker, indem es die Glukoseaufnahme in die Zellen fördert."},
+  {f:"Wozu dienen die Zotten (Villi) im Dünndarm?",o:["Zur Enzymproduktion","Zur Vergrößerung der Resorptionsfläche","Zum Schutz vor Magensäure","Zur Vitaminspeicherung"],a:1,e:"Die Zotten vergrößern die Oberfläche der Dünndarmschleimhaut enorm → bessere Resorption der Nährstoffe."},
+];
+
+let answered=[];
+function startQuiz(){
+  quizInit=true;
+  answered=new Array(quiz.length).fill(false);
+  document.getElementById('score-box').style.display='none';
+  const c=document.getElementById('quiz-container');
+  c.innerHTML='';
+  quiz.forEach((q,qi)=>{
+    const d=document.createElement('div');
+    d.className='quiz-q';d.id='qq'+qi;
+    d.innerHTML=`<div class="q-text">${qi+1}. ${q.f}</div>`+q.o.map((o,oi)=>`<button class="option" onclick="answer(${qi},${oi})">${o}</button>`).join('')+`<div class="feedback" id="fb${qi}"></div>`;
+    c.appendChild(d);
+  });
+}
+function answer(qi,oi){
+  if(answered[qi])return;
+  answered[qi]=true;
+  const q=quiz[qi];
+  const btns=document.getElementById('qq'+qi).querySelectorAll('.option');
+  btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct');else if(i===oi)b.classList.add('wrong');});
+  const fb=document.getElementById('fb'+qi);
+  fb.className='feedback show '+(oi===q.a?'ok':'no');
+  fb.textContent=(oi===q.a?'✓ Richtig! ':'✗ Falsch. ')+q.e;
+  if(answered.every(Boolean)){
+    const correct=quiz.filter((_,i)=>{const c=document.getElementById('qq'+i);return c.querySelector('.correct')&&!c.querySelector('.wrong');}).length;
+    const sb=document.getElementById('score-box');
+    sb.style.display='block';
+    document.getElementById('score-num').textContent=correct+' / '+quiz.length;
+    document.getElementById('score-txt').textContent=correct>=10?'Ausgezeichnet! Du bist bereit für die Klausur!':correct>=7?'Gut! Wiederhole die falschen Antworten nochmal.':'Weiter üben – du schaffst das!';
+    sb.scrollIntoView({behavior:'smooth'});
+  }
+}
+</script>
+</body>
+</html>
